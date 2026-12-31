@@ -1,0 +1,322 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: Georgia, 'Times New Roman', serif;
+
+    background:
+        radial-gradient(circle at 15% 20%, #fff1e9, transparent 35%),
+        radial-gradient(circle at 85% 25%, #eadcf7, transparent 35%),
+        radial-gradient(circle at 50% 90%, #f9dce8, transparent 40%),
+        linear-gradient(135deg, #fff7f2, #f5eafa, #fdeaf0);
+
+    color: #75556e;
+}
+
+/* Main container */
+
+.container {
+    min-height: 100vh;
+    width: 100%;
+    padding: 70px 20px 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.small-text {
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    letter-spacing: 5px;
+    color: #ae829e;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-size: clamp(42px, 7vw, 85px);
+    font-weight: normal;
+    line-height: 1.2;
+    color: #936b89;
+}
+
+h1 span {
+    display: block;
+    font-size: clamp(65px, 10vw, 115px);
+    font-weight: bold;
+    letter-spacing: 5px;
+
+    background: linear-gradient(
+        90deg,
+        #d99bb9,
+        #a98bc5,
+        #e8a9a1
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.line {
+    width: 100px;
+    height: 2px;
+    margin: 28px auto;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #d7a9c5,
+        transparent
+    );
+}
+
+.intro {
+    max-width: 520px;
+    font-size: 18px;
+    line-height: 1.8;
+    color: #96768e;
+    margin-bottom: 35px;
+}
+
+/* Buttons */
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+button {
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    padding: 14px 28px;
+    border-radius: 40px;
+    background: rgba(255, 255, 255, 0.55);
+    color: #805d79;
+    font-size: 15px;
+    cursor: pointer;
+    font-family: Arial, sans-serif;
+    box-shadow: 0 6px 20px rgba(150, 105, 145, 0.12);
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    transform: translateY(-4px);
+    background: #eacfe0;
+    box-shadow: 0 10px 25px rgba(150, 105, 145, 0.2);
+}
+
+/* Wish message */
+
+.hidden {
+    display: none;
+}
+
+#wishMessage {
+    max-width: 650px;
+    width: 100%;
+    margin: 45px auto 20px;
+    padding: 35px 30px;
+
+    background: rgba(255, 255, 255, 0.52);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 28px;
+
+    box-shadow: 0 12px 35px rgba(130, 90, 130, 0.12);
+    backdrop-filter: blur(10px);
+}
+
+#wishMessage.show {
+    display: block;
+    animation: appear 1.2s ease;
+}
+
+.envelope {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+#wishMessage h2 {
+    font-size: 30px;
+    font-weight: normal;
+    color: #b17e9f;
+    margin-bottom: 22px;
+}
+
+#wishMessage p {
+    font-size: 17px;
+    line-height: 2;
+    color: #80657c;
+    white-space: pre-line;
+}
+
+.ending {
+    margin-top: 25px;
+    font-size: 17px;
+    font-style: italic;
+    color: #a77a9b;
+}
+
+.ending span {
+    display: block;
+    font-size: 30px;
+    margin-top: 8px;
+}
+
+/* Floating decorations */
+
+.sparkle {
+    position: fixed;
+    color: rgba(181, 139, 180, 0.65);
+    animation: twinkle 3s infinite ease-in-out;
+}
+
+.sparkle1 {
+    top: 12%;
+    left: 12%;
+    font-size: 35px;
+}
+
+.sparkle2 {
+    top: 22%;
+    right: 12%;
+    font-size: 28px;
+    animation-delay: 1s;
+}
+
+.sparkle3 {
+    bottom: 20%;
+    left: 18%;
+    font-size: 30px;
+    animation-delay: 1.5s;
+}
+
+.sparkle4 {
+    bottom: 15%;
+    right: 15%;
+    font-size: 38px;
+    animation-delay: 0.5s;
+}
+
+.stars {
+    position: fixed;
+    top: 8%;
+    right: 40%;
+    color: #d5a9bd;
+    font-size: 25px;
+    animation: twinkle 2s infinite;
+}
+
+.floating-heart {
+    position: fixed;
+    color: rgba(205, 145, 181, 0.45);
+    font-size: 35px;
+    animation: float 6s infinite ease-in-out;
+}
+
+.heart1 {
+    top: 40%;
+    left: 5%;
+}
+
+.heart2 {
+    top: 60%;
+    right: 6%;
+    animation-delay: 2s;
+}
+
+.heart3 {
+    bottom: 8%;
+    left: 45%;
+    animation-delay: 3s;
+}
+
+/* Animations */
+
+@keyframes twinkle {
+    0%, 100% {
+        opacity: 0.3;
+        transform: scale(0.8);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-25px);
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Footer */
+
+footer {
+    margin-top: 45px;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    color: #ad8da5;
+    letter-spacing: 1px;
+}
+
+/* Mobile responsive */
+
+@media (max-width: 600px) {
+
+    .container {
+        padding: 55px 18px 25px;
+    }
+
+    .small-text {
+        font-size: 10px;
+        letter-spacing: 3px;
+    }
+
+    .intro {
+        font-size: 16px;
+    }
+
+    button {
+        padding: 13px 20px;
+        font-size: 13px;
+    }
+
+    #wishMessage {
+        padding: 25px 18px;
+    }
+
+    #wishMessage h2 {
+        font-size: 24px;
+    }
+
+    #wishMessage p {
+        font-size: 15px;
+    }
+}
